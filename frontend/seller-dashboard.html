@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | Local Connect+</title>
+    <meta name="description"
+        content="ML-powered seller analytics dashboard with demand prediction, pricing insights, and performance metrics.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/" class="sidebar-brand">
+                <i class="fas fa-store"></i>
+                Local<span>Connect+</span>
+            </a>
+
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-box"></i> Products</a></li>
+                <li><a href="#"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                <li><a href="#"><i class="fas fa-users"></i> Customers</a></li>
+
+                <li class="sidebar-section">ML Insights</li>
+                <li><a href="#"><i class="fas fa-brain"></i> Demand Forecast</a></li>
+                <li><a href="#"><i class="fas fa-tags"></i> Pricing Optimizer</a></li>
+                <li><a href="#"><i class="fas fa-lightbulb"></i> Recommendations</a></li>
+
+                <li class="sidebar-section">Settings</li>
+                <li><a href="#"><i class="fas fa-store"></i> Shop Profile</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Priya! Here's your store overview.</p>
+                </div>
+                <div>
+                    <button class="btn btn-outline btn-sm">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                    <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon blue">
+                            <i class="fas fa-indian-rupee-sign"></i>
+                        </div>
+                        <div class="stat-card-change up">
+                            <i class="fas fa-arrow-up"></i> 12.5%
+                        </div>
+                    </div>
+                    <div class="stat-card-value">₹2,45,000</div>
+                    <div class="stat-card-label">Total Revenue</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon green">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-card-change up">
+                            <i class="fas fa-arrow-up"></i> 8.2%
+                        </div>
+                    </div>
+                    <div class="stat-card-value">156</div>
+                    <div class="stat-card-label">Total Orders</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon orange">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-card-change up">
+                            <i class="fas fa-arrow-up"></i> 23.1%
+                        </div>
+                    </div>
+                    <div class="stat-card-value">4,521</div>
+                    <div class="stat-card-label">Store Views</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-card-icon purple">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <div class="stat-card-change down">
+                            <i class="fas fa-arrow-down"></i> 2.3%
+                        </div>
+                    </div>
+                    <div class="stat-card-value">3.4%</div>
+                    <div class="stat-card-label">Conversion Rate</div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid" style="grid-template-columns: 2fr 1fr; gap: var(--spacing-lg);">
+                <!-- Revenue Chart -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h3><i class="fas fa-chart-line"></i> Revenue Trend</h3>
+                        <select class="form-input" style="width: auto; padding: 8px 12px;">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Store Health -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h3><i class="fas fa-heartbeat"></i> Store Health</h3>
+                    </div>
+                    <div class="health-score" style="--score: 78;">
+                        <div class="health-score-circle">
+                            <span class="health-score-value">78</span>
+                        </div>
+                        <p class="health-score-label">Good Performance</p>
+                        <div style="text-align: left; margin-top: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>Product Diversity</span>
+                                <span>18/20</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>Customer Ratings</span>
+                                <span>17/20</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>Sales Performance</span>
+                                <span>23/25</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Engagement</span>
+                                <span>20/20</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ML Insights -->
+            <div class="insights-grid">
+                <!-- Demand Forecast -->
+                <div class="insight-card">
+                    <div class="insight-card-header">
+                        <div class="insight-icon demand">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div>
+                            <div class="insight-title">Demand Forecast</div>
+                            <div style="color: var(--gray-500); font-size: 0.875rem;">Next 7 days</div>
+                        </div>
+                    </div>
+                    <div class="insight-value" style="color: var(--success);">
+                        <i class="fas fa-arrow-trend-up"></i> Increasing
+                    </div>
+                    <p class="insight-description">
+                        Based on historical data and seasonal trends, expect 15-20% higher demand this week.
+                    </p>
+                    <ul class="insight-recommendations">
+                        <li><i class="fas fa-check-circle"></i> Stock up on Banarasi Silk Sarees - high demand expected
+                        </li>
+                        <li><i class="fas fa-check-circle"></i> Cotton Khadi Fabric sales predicted to increase by 25%
+                        </li>
+                        <li><i class="fas fa-exclamation-circle" style="color: var(--warning);"></i> 3 products have low
+                            stock - restock soon</li>
+                    </ul>
+                </div>
+
+                <!-- Pricing Insights -->
+                <div class="insight-card">
+                    <div class="insight-card-header">
+                        <div class="insight-icon pricing">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div>
+                            <div class="insight-title">Pricing Insights</div>
+                            <div style="color: var(--gray-500); font-size: 0.875rem;">Optimization suggestions</div>
+                        </div>
+                    </div>
+                    <div class="insight-value">
+                        3 Products to Optimize
+                    </div>
+                    <p class="insight-description">
+                        Our ML model identified pricing opportunities to increase your revenue.
+                    </p>
+                    <ul class="insight-recommendations">
+                        <li><i class="fas fa-arrow-up" style="color: var(--success);"></i> Handwoven Wall Hanging:
+                            Consider ₹1,050 (+10.5%)</li>
+                        <li><i class="fas fa-arrow-down" style="color: var(--error);"></i> Blue Pottery Vase: Reduce to
+                            ₹1,650 for more sales</li>
+                        <li><i class="fas fa-check" style="color: var(--primary);"></i> Brass Diya Set: Optimal pricing
+                            - no changes needed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Top Products Table -->
+            <div class="dashboard-card" style="margin-top: var(--spacing-lg);">
+                <div class="dashboard-card-header">
+                    <h3><i class="fas fa-star"></i> Top Performing Products</h3>
+                    <a href="#" class="btn btn-ghost btn-sm">View All</a>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Sales</th>
+                            <th>Revenue</th>
+                            <th>Stock</th>
+                            <th>Rating</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="product-info">
+                                    <div class="product-thumb"></div>
+                                    <div>
+                                        <div class="product-name">Banarasi Silk Saree</div>
+                                        <div class="product-category">Textiles</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>45</td>
+                            <td>₹5,62,500</td>
+                            <td>15</td>
+                            <td>
+                                <span style="color: var(--secondary);">
+                                    <i class="fas fa-star"></i> 4.8
+                                </span>
+                            </td>
+                            <td><span class="status-badge active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-info">
+                                    <div class="product-thumb"></div>
+                                    <div>
+                                        <div class="product-name">Silver Oxidized Necklace</div>
+                                        <div class="product-category">Jewelry</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>89</td>
+                            <td>₹1,06,800</td>
+                            <td>30</td>
+                            <td>
+                                <span style="color: var(--secondary);">
+                                    <i class="fas fa-star"></i> 4.8
+                                </span>
+                            </td>
+                            <td><span class="status-badge active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="product-info">
+                                    <div class="product-thumb"></div>
+                                    <div>
+                                        <div class="product-name">Brass Diya Set</div>
+                                        <div class="product-category">Home Decor</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>156</td>
+                            <td>₹1,01,400</td>
+                            <td>4</td>
+                            <td>
+                                <span style="color: var(--secondary);">
+                                    <i class="fas fa-star"></i> 4.7
+                                </span>
+                            </td>
+                            <td><span class="status-badge low-stock">Low Stock</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script>
+        // Initialize Revenue Chart
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [15000, 22000, 18000, 28000, 32000, 45000, 38000],
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#6366f1',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return '₹' + (value / 1000) + 'K';
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Load real data from API (when available)
+        async function loadDashboardData() {
+            try {
+                // Try to load from API
+                const insights = await api.getSellerInsights(1);
+                console.log('Seller insights loaded:', insights);
+                // Update UI with real data
+            } catch (error) {
+                console.log('Using demo data for dashboard');
+            }
+        }
+
+        loadDashboardData();
+    </script>
+</body>
+
+</html>
